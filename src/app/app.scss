@@ -1,0 +1,134 @@
+/* CONTENEDOR GENERAL */
+/* Establece un ancho máximo para el contenido, lo centra y organiza los elementos en columna con separación */
+.contenedor {
+  max-width: 1000px;       /* Limita el ancho en pantallas grandes */
+  margin: auto;            /* Centra horizontalmente */
+  padding: 20px;           /* Espacio interno alrededor del contenido */
+
+  display: flex;           /* Activa Flexbox */
+  flex-direction: column;  /* Los hijos se apilan verticalmente */
+  gap: 20px;               /* Espacio uniforme entre cada tarjeta o elemento dentro del contenedor */
+}
+
+/* HEADER / ENCABEZADO */
+/* Estilo visual del encabezado principal con fondo azul Material Design */
+.header {
+  background-color: #3f51b5; /* Color primario típico de Material (índigo) */
+  color: white;              /* Texto blanco para contraste */
+  padding: 20px;             /* Espacio interno generoso */
+  text-align: center;        /* Centra el texto horizontalmente */
+  font-size: 22px;           /* Tamaño de letra destacado */
+  font-weight: bold;         /* Negrita para jerarquía */
+}
+
+/* TARJETAS GENERALES (MAT-CARD) */
+/* Personalización de todas las tarjetas de Angular Material usadas en la app */
+mat-card {
+  padding: 20px;            /* Espacio interior para que el contenido no esté pegado al borde */
+  border-radius: 12px;      /* Esquinas redondeadas para un aspecto más suave */
+}
+
+/* FORMULARIO */
+/* Contenedor interno que agrupa los campos del formulario */
+.formulario {
+  display: flex;            /* Flexbox para distribuir los campos */
+  flex-direction: column;   /* Apila los campos verticalmente */
+  gap: 15px;                /* Espacio entre cada campo (input, select, botón) */
+}
+
+/* FILTROS */
+/* Agrupación de los botones de filtro (Todas, Pendientes, Completadas) */
+.filtros {
+  display: flex;            /* Coloca los botones en línea horizontal */
+  gap: 10px;                /* Separación entre botones */
+  flex-wrap: wrap;          /* Si no caben, se pasan a la siguiente línea (útil en móviles) */
+}
+
+/* TARJETA DE ACTIVIDAD INDIVIDUAL */
+/* Estilos aplicados a cada tarjeta que representa una actividad en la lista */
+.card-actividad {
+  margin-top: 15px;          /* Separación superior respecto al elemento anterior */
+  padding: 15px;             /* Espacio interior */
+
+  display: flex;             /* Flex para organizar su contenido */
+  flex-direction: column;    /* El contenido (párrafos, checkbox, botón) en columna */
+  gap: 8px;                  /* Espacio entre cada línea de información */
+
+  border-left: 6px solid #ccc; /* Borde izquierdo grueso gris claro (por defecto) */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animación suave al hacer hover */
+}
+
+/* Efecto visual al pasar el ratón por encima de una tarjeta de actividad */
+.card-actividad:hover {
+  transform: scale(1.02);    /* Agranda ligeramente la tarjeta (efecto de elevación) */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada para resaltar */
+}
+
+/* CLASES PARA COLOR DE PRIORIDAD (TEXTO) */
+/* Estas clases se aplican con [ngClass] en el HTML para dar color al texto según la prioridad */
+.alta {
+  color: #d32f2f;   /* Rojo intenso */
+  font-weight: bold;
+}
+
+.media {
+  color: #f9a825;   /* Amarillo-anaranjado */
+  font-weight: bold;
+}
+
+.baja {
+  color: #388e3c;   /* Verde */
+  font-weight: bold;
+}
+
+/* REGLAS PARA BORDE IZQUIERDO SEGÚN PRIORIDAD (intento inicial, luego sobrescrito) */
+/* Estas reglas intentan cambiar el borde basándose en una clase anidada, pero es poco efectiva */
+/* Se mantienen tal cual en el código original pero realmente no modifican el borde porque la especificidad no es suficiente */
+.card-actividad .alta {
+  border-left-color: #d32f2f;
+}
+
+.card-actividad .media {
+  border-left-color: #f9a825;
+}
+
+.card-actividad .baja {
+  border-left-color: #388e3c;
+}
+
+/* BOTONES */
+/* Alinea los botones al inicio (izquierda) de su contenedor flexible */
+button {
+  align-self: flex-start;
+}
+
+/* ESTILOS RESPONSIVE PARA PANTALLAS PEQUEÑAS */
+/* Se activa cuando el ancho de la ventana es de 600px o menos (típico móvil) */
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 10px;          /* Reduce el margen interno general */
+  }
+
+  .header {
+    font-size: 18px;        /* Disminuye el tamaño del título para que quepa mejor */
+  }
+
+  mat-card {
+    padding: 15px;          /* Ajusta el relleno de las tarjetas */
+  }
+}
+
+/* CORRECCIÓN / SOBRESCRITURA DEL BORDE POR PRIORIDAD */
+/* Estas reglas aplican directamente cuando la tarjeta tiene la clase de prioridad correspondiente */
+/* Tienen mayor especificidad y sobrescriben el border-left gris por defecto */
+.card-actividad.alta {
+  border-left: 6px solid #d32f2f;  /* Borde rojo para prioridad alta */
+}
+
+.card-actividad.media {
+  border-left: 6px solid #f9a825;  /* Borde amarillo para prioridad media */
+}
+
+.card-actividad.baja {
+  border-left: 6px solid #388e3c;  /* Borde verde para prioridad baja */
+}

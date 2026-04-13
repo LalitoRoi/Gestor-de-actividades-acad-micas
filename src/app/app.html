@@ -1,0 +1,115 @@
+<!-- Encabezado principal de la aplicación -->
+<header class="header">
+  <h1>Gestor de actividades académicas</h1>
+</header>
+
+<!-- Contenedor principal que envuelve todas las secciones -->
+<main class="contenedor">
+
+  <!-- SECCIÓN: FORMULARIO DE REGISTRO -->
+  <!-- Tarjeta de Material Design que agrupa el formulario para añadir nuevas actividades -->
+  <mat-card>
+    <h2>Registrar actividad</h2>
+
+    <!-- Contenedor con estilos para distribuir los campos del formulario -->
+    <div class="formulario">
+
+      <!-- Campo de texto para el nombre de la actividad. Se enlaza con la propiedad "nombre" del componente mediante [(ngModel)] -->
+      <mat-form-field appearance="fill">
+        <mat-label>Nombre de la actividad</mat-label>
+        <input matInput [(ngModel)]="nombre">
+      </mat-form-field>
+
+      <!-- Campo de texto para la materia asociada. Enlace bidireccional con la propiedad "materia" -->
+      <mat-form-field appearance="fill">
+        <mat-label>Materia</mat-label>
+        <input matInput [(ngModel)]="materia">
+      </mat-form-field>
+
+      <!-- Selector de fecha. Usa type="date" para mostrar un calendario nativo del navegador -->
+      <mat-form-field appearance="fill">
+        <mat-label>Fecha de entrega</mat-label>
+        <input matInput type="date" [(ngModel)]="fecha">
+      </mat-form-field>
+
+      <!-- Menú desplegable para elegir la prioridad entre tres opciones fijas -->
+      <mat-form-field appearance="fill">
+        <mat-label>Prioridad</mat-label>
+        <mat-select [(ngModel)]="prioridad">
+          <mat-option value="alta">Alta</mat-option>
+          <mat-option value="media">Media</mat-option>
+          <mat-option value="baja">Baja</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Botón que dispara la función "agregar()" del componente para guardar la nueva actividad -->
+      <button mat-raised-button color="primary" (click)="agregar()">
+        Agregar actividad
+      </button>
+
+    </div>
+  </mat-card>
+
+  <!-- SECCIÓN: LISTA DE ACTIVIDADES + FILTROS -->
+  <!-- Una sola tarjeta que contiene tanto los botones de filtrado como la lista dinámica de actividades -->
+  <mat-card>
+    <h2>Lista de actividades</h2>
+
+    <!-- Grupo de botones para cambiar el filtro activo. Cada clic actualiza la señal "filtro" con el valor correspondiente -->
+    <div class="filtros">
+      <button mat-button (click)="filtro.set('todas')">Todas</button>
+      <button mat-button (click)="filtro.set('pendientes')">Pendientes</button>
+      <button mat-button (click)="filtro.set('completadas')">Completadas</button>
+    </div>
+
+    <!-- Bloque condicional con la nueva sintaxis @if de Angular. Si el arreglo de actividades está vacío, se muestra un mensaje informativo -->
+    @if (actividades().length === 0) {
+      <p>No hay actividades registradas</p>
+    }
+
+    <!-- Ciclo @for para recorrer la lista filtrada de actividades (señal computada "actividadesFiltradas"). Cada elemento se identifica con "track act" para optimizar el renderizado -->
+    @for (act of actividadesFiltradas(); track act) {
+      <!-- Tarjeta individual por actividad. La clase CSS se asigna dinámicamente según la prioridad (alta, media, baja) usando [ngClass] -->
+      <mat-card class="card-actividad" [ngClass]="act.prioridad">
+
+        <!-- Muestra los datos básicos de la actividad -->
+        <p><strong>Nombre:</strong> {{ act.nombre }}</p>
+        <p><strong>Materia:</strong> {{ act.materia }}</p>
+        <p><strong>Fecha:</strong> {{ act.fecha }}</p>
+
+        <!-- Párrafo que muestra la prioridad; también recibe una clase CSS dinámica para darle color según el nivel -->
+        <p [ngClass]="act.prioridad">
+          <strong>Prioridad:</strong> {{ act.prioridad }}
+        </p>
+
+        <!-- Checkbox que refleja el estado "completada". Al cambiar, se ejecuta la función "toggle(act)" para alternar el estado -->
+        <mat-checkbox
+          [checked]="act.completada"
+          (change)="toggle(act)">
+          Completada
+        </mat-checkbox>
+
+        <!-- Botón para eliminar la actividad actual. Llama a la función "eliminar(act)" del componente -->
+        <button mat-raised-button color="primary" (click)="eliminar(act)">
+          Eliminar
+        </button>
+
+      </mat-card>
+    }
+
+  </mat-card>
+
+  <!-- SECCIÓN: RESUMEN -->
+  <!-- Tarjeta que muestra estadísticas generales (totales, pendientes, completadas) obtenidas desde señales computadas -->
+  <mat-card>
+    <h2>Resumen</h2>
+
+    <!-- Total de actividades registradas -->
+    <p>Total: {{ total() }}</p>
+    <!-- Cantidad de actividades aún no completadas -->
+    <p>Pendientes: {{ pendientes() }}</p>
+    <!-- Cantidad de actividades marcadas como completadas -->
+    <p>Completadas: {{ completadas() }}</p>
+  </mat-card>
+
+</main>
